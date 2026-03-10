@@ -36,6 +36,7 @@ export class MessageRouter {
         await ctx.reply(`🧠 *Skills disponíveis:*\n\n${list}`, {
             parse_mode: 'MarkdownV2',
         });
+        logger.info(`[SUCCESS] Response sent to User ID: ${ctx.from?.id}`);
     }
 
     async handleClearCommand(ctx: Context): Promise<void> {
@@ -44,6 +45,7 @@ export class MessageRouter {
         clearConversationHistory(userId);
         logAudit('clear_history', `User ${userId} cleared conversation`, userId);
         await ctx.reply('🗑️ Histórico de conversa limpo.');
+        logger.info(`[SUCCESS] Response sent to User ID: ${userId}`);
     }
 
     async handleModelCommand(ctx: Context): Promise<void> {
@@ -53,6 +55,7 @@ export class MessageRouter {
             `📋 *Disponíveis:* ${info.available.map(this.escMd).join(', ')}`,
             { parse_mode: 'MarkdownV2' }
         );
+        logger.info(`[SUCCESS] Response sent to User ID: ${ctx.from?.id}`);
     }
 
     // ─── Message Handlers ─────────────────────────────────────
@@ -188,6 +191,7 @@ export class MessageRouter {
         for (const chunk of chunks) {
             await ctx.reply(chunk);
         }
+        logger.info(`[SUCCESS] Response sent to User ID: ${ctx.from?.id}`);
     }
 
     /**

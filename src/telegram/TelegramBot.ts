@@ -28,15 +28,18 @@ export class TelegramBot {
                 return;
             }
 
+            logger.info(`[INCOMING] User ID: ${userId}`);
+
             if (
                 config.telegramAllowedUserIds.length > 0 &&
                 !config.telegramAllowedUserIds.includes(userId)
             ) {
-                logger.warn(`Unauthorized user attempted access`, { userId });
+                logger.warn(`[BLOCKED] User ID: ${userId}`);
                 logAudit('unauthorized_access', `User ID: ${userId}`, userId);
                 return; // Silently ignore
             }
 
+            logger.info(`[AUTHORIZED] User ID: ${userId}`);
             await next();
         });
     }
