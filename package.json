@@ -6,8 +6,16 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
+    "build:exe": "npm run build && pkg . --targets node18-win-x64 --output multiclaw.exe",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit"
+  },
+  "bin": "dist/index.js",
+  "pkg": {
+    "assets": [
+      "skills/**/*",
+      "docs/**/*"
+    ]
   },
   "keywords": [
     "ai",
@@ -31,6 +39,7 @@
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.10.0",
     "@types/pdf-parse": "^1.1.4",
+    "pkg": "^5.8.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
